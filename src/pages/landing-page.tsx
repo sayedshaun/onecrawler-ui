@@ -142,7 +142,7 @@ function PublicNav() {
 
 function HeroPreviewCard() {
   return (
-    <div className="border border-border bg-card relative rounded-2xl p-4">
+    <div className="relative border-2 border-foreground bg-card p-4 shadow-hard">
       <div className="flex items-center justify-end border-b border-border pb-3">
         <Badge variant="success" className="gap-1.5">
           <LiveDot className="bg-success" />
@@ -333,7 +333,7 @@ function AgentShowcase() {
             <Bot className="h-3 w-3" />
             AI agent
           </Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
+          <h2 className="mt-4 text-3xl font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">
             Just tell it what you want
           </h2>
           <p className="mt-3 text-muted-foreground">
@@ -345,7 +345,7 @@ function AgentShowcase() {
         {/* App-window mock of the agent chat */}
         <div
           ref={containerRef}
-          className="border border-border bg-card mx-auto mt-12 max-w-5xl rounded-2xl p-2 sm:p-3"
+          className="mx-auto mt-12 max-w-5xl border-2 border-foreground bg-card p-2 shadow-hard sm:p-3"
         >
           <div className="flex items-center gap-2 px-2 py-2">
             <div className="flex items-center gap-1.5 rounded-md bg-muted/60 px-3 py-1 text-xs text-muted-foreground">
@@ -565,7 +565,7 @@ function LiveDashboardShowcase() {
             <Activity className="h-3 w-3" />
             Real-time dashboard
           </Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
+          <h2 className="mt-4 text-3xl font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">
             Watch every crawl as it happens
           </h2>
           <p className="mt-3 text-muted-foreground">
@@ -575,7 +575,7 @@ function LiveDashboardShowcase() {
         </div>
 
         {/* App-window mock of the live dashboard */}
-        <div className="border border-border bg-card mx-auto mt-12 max-w-5xl rounded-2xl p-2 sm:p-3">
+        <div className="mx-auto mt-12 max-w-5xl border-2 border-foreground bg-card p-2 shadow-hard sm:p-3">
           {/* Window chrome */}
           <div className="flex items-center gap-2 px-2 py-2">
             <div className="flex items-center gap-1.5 rounded-md bg-muted/60 px-3 py-1 text-xs text-muted-foreground">
@@ -723,14 +723,6 @@ export default function LandingPage() {
       <PublicNav />
 
       <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 10%, hsl(var(--primary) / 0.14), transparent 45%), radial-gradient(circle at 85% 25%, hsl(var(--primary) / 0.1), transparent 40%)",
-          }}
-        />
-
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-16 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
           <div>
             <Badge variant="outline" className="gap-1.5">
@@ -738,7 +730,7 @@ export default function LandingPage() {
               New: an AI agent that crawls for you
             </Badge>
 
-            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground sm:text-5xl">
               Turn any website into <span className="text-gradient">structured data</span>
             </h1>
 
@@ -781,7 +773,7 @@ export default function LandingPage() {
       <section id="features" className="border-t border-border bg-muted/30 py-20">
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+            <h2 className="text-3xl font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">
               Everything you need to crawl at scale
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -791,7 +783,7 @@ export default function LandingPage() {
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="border border-border bg-card rounded-xl p-5">
+              <div key={title} className="border border-border border-t-4 border-t-foreground bg-card p-5 shadow-hard-sm">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-copper-soft text-primary">
                   <Icon className="h-4.5 w-4.5" />
                 </div>
@@ -806,7 +798,7 @@ export default function LandingPage() {
       <section id="how-it-works" className="py-20">
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-foreground">Three steps to structured data</h2>
+            <h2 className="text-3xl font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">Three steps to structured data</h2>
             <p className="mt-3 text-muted-foreground">No pipelines to wire up. No scripts to babysit.</p>
           </div>
 
@@ -824,9 +816,9 @@ export default function LandingPage() {
 
       <section className="border-t border-border py-20">
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-8">
-          <div className="border border-border bg-card flex flex-col items-center gap-6 rounded-2xl px-6 py-14 text-center">
+          <div className="flex flex-col items-center gap-6 border-2 border-foreground bg-card px-6 py-14 text-center shadow-hard">
             <Zap className="h-8 w-8 text-primary" />
-            <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-foreground">
+            <h2 className="max-w-xl text-3xl font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">
               Ready to start crawling smarter?
             </h2>
             <p className="max-w-md text-muted-foreground">

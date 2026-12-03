@@ -236,7 +236,7 @@ function Section({ id, icon: Icon, title, children }: { id: string; icon: typeof
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-copper-soft text-primary ring-1 ring-primary/20">
           <Icon className="h-4 w-4" />
         </div>
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">{title}</h2>
+        <h2 className="text-lg font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">{title}</h2>
       </div>
       {children}
     </section>
@@ -267,18 +267,14 @@ export default function TutorialPage() {
   return (
     <div className="space-y-6">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-6">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.18),hsl(var(--gradient-to)/0.10)_55%,transparent_75%)]"
-        />
+      <div className="relative overflow-hidden rounded-none border-2 border-foreground bg-card p-6 shadow-hard">
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-copper-soft text-primary ring-1 ring-primary/20">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-foreground bg-primary text-primary-foreground shadow-hard-xs">
               <Rocket className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              <h1 className="text-3xl md:text-[2.5rem] font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">
                 Getting started with <span className="text-gradient">OneCrawler</span>
               </h1>
               <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">

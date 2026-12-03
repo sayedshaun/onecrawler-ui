@@ -20,7 +20,7 @@ const TabsList = React.forwardRef<
       // too — so "visible" doesn't opt out, only hidden/auto/clip do. Any
       // trigger row that's a hair taller than h-9 (font metrics, zoom) was
       // silently growing a vertical scrollbar as a result.
-      "scrollbar-thin inline-flex h-9 max-w-full items-center justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-lg border border-border bg-muted p-1 text-muted-foreground sm:justify-center",
+      "scrollbar-thin inline-flex h-9 max-w-full items-center justify-start gap-1 overflow-x-auto overflow-y-hidden rounded-none border border-border bg-card p-1 text-muted-foreground shadow-soft sm:justify-center",
       className,
     )}
     {...props}
@@ -35,7 +35,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-sm font-medium ring-offset-background transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground",
+      "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-none px-3 py-1 text-sm font-semibold ring-offset-background transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:text-foreground data-[state=active]:bg-foreground data-[state=active]:text-background",
       className,
     )}
     {...props}

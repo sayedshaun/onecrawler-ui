@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
  * table) or a list is card-shaped by default (templates). Keeping the
  * border/radius/hover treatment in one place avoids the three call sites
  * drifting apart. */
-const ROW_CARD_CLASS = "rounded-lg border border-border bg-card p-3";
-const ROW_CARD_INTERACTIVE_CLASS = cn(ROW_CARD_CLASS, "transition-colors duration-150 ease-out hover:bg-accent/40");
+const ROW_CARD_CLASS = "rounded-none border border-border bg-card p-3 shadow-soft";
+const ROW_CARD_INTERACTIVE_CLASS = cn(ROW_CARD_CLASS, "transition-[box-shadow,border-color] duration-150 ease-out hover:border-foreground/30 hover:shadow-hard-xs");
 
 export function RowCard({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn(ROW_CARD_CLASS, className)}>{children}</div>;
