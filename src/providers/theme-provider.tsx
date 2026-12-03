@@ -32,7 +32,9 @@ function syncThemeColorMeta() {
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return (stored as Theme) ?? "system";
+    // New visitors start on the light theme; "system" stays available as an
+    // explicit choice in the theme toggle and Settings → Appearance.
+    return (stored as Theme) ?? "light";
   });
 
   const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">(() =>
