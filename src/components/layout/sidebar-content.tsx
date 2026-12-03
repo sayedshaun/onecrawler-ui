@@ -55,19 +55,29 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center border-b border-border px-5">
-        <NavLink to="/dashboard" className="flex items-center gap-2" onClick={onNavigate}>
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-copper text-primary-foreground">
+      <div className="flex h-16 shrink-0 items-center border-b border-sidebar-border px-5">
+        <NavLink to="/dashboard" className="flex items-center gap-2.5" onClick={onNavigate}>
+          <div className="flex h-8 w-8 items-center justify-center border border-white/80 bg-primary text-primary-foreground shadow-[2px_2px_0_0_rgba(255,255,255,0.85)]">
             <Radar className="h-4 w-4" />
           </div>
-          <span className="text-sm font-semibold tracking-tight text-foreground">OneCrawler</span>
+          <div className="leading-none">
+            <span className="block font-display text-base font-black uppercase tracking-tight text-white">
+              OneCrawler
+            </span>
+            <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.18em] text-sidebar-foreground/55">
+              Crawl console
+            </span>
+          </div>
         </NavLink>
       </div>
 
       {/* Nav options stay on top, like ChatGPT's own sidebar chrome — the
           Agent conversation history fills the rest of the same bar
           underneath, on every page, rather than living in a page-level panel. */}
-      <nav className="flex shrink-0 flex-col gap-1 p-3">
+      <nav className="flex shrink-0 flex-col gap-0.5 p-3">
+        <p className="px-3 pb-1.5 pt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-sidebar-foreground/45">
+          Console
+        </p>
         {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
@@ -76,15 +86,15 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors duration-150 ease-out hover:bg-accent hover:text-accent-foreground",
-                isActive && "bg-accent text-accent-foreground",
+                "relative flex items-center gap-2.5 border-l-[3px] border-transparent px-3 py-2 text-sm font-semibold text-sidebar-foreground/70 transition-colors duration-150 ease-out hover:bg-sidebar-accent hover:text-white",
+                isActive && "border-primary bg-sidebar-accent text-white",
               )
             }
           >
             <Icon className="h-4 w-4 shrink-0" />
             <span className="flex-1 truncate">{label}</span>
             {label === "Crawl History" && runningCount > 0 && (
-              <span className="flex items-center gap-1 rounded-full bg-success/10 px-1.5 py-0.5 text-[10px] font-semibold text-success">
+              <span className="flex items-center gap-1 border border-success/40 bg-success/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-success">
                 <LiveDot className="bg-success" />
                 {runningCount}
               </span>
@@ -93,7 +103,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </nav>
 
-      <div className="flex min-h-0 flex-1 flex-col border-t border-border p-3 pt-2.5">
+      <div className="flex min-h-0 flex-1 flex-col border-t border-sidebar-border p-3 pt-2.5">
         <ConversationHistory
           conversations={conversations}
           activeId={activeId}
@@ -106,7 +116,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           same menu the top bar used to open via its own gear icon, just with
           identity visible up front instead of hidden behind an icon. Tutorial
           lives inside that menu now, between Settings and Log out. */}
-      <div className="shrink-0 border-t border-border p-3">
+      <div className="shrink-0 border-t border-sidebar-border p-3">
         <SettingsMenu variant="row" onNavigate={onNavigate} />
       </div>
     </div>

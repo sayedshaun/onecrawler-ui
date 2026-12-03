@@ -24,19 +24,19 @@ export function StatCard({ label, value, hint, icon: Icon, trend, tone = "defaul
   const chartData = trend?.map((v, i) => ({ i, v }));
 
   return (
-    <Card className="relative overflow-hidden">
+    <Card className="relative overflow-hidden border-t-4 border-t-foreground shadow-hard-sm hover:shadow-hard">
       <CardContent className="p-5">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               {label}
             </p>
-            <p className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground">
+            <p className="mt-2 font-display text-3xl font-black tracking-tightest text-foreground">
               {value}
             </p>
             {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
           </div>
-          <div className={cn("flex h-9 w-9 items-center justify-center rounded-lg", toneClass)}>
+          <div className={cn("flex h-9 w-9 items-center justify-center border border-current", toneClass)}>
             <Icon className="h-4 w-4" />
           </div>
         </div>

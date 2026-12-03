@@ -333,16 +333,6 @@ export default function AgentsPage() {
           <div className="flex-1" />
         ) : !hasMessages ? (
           <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4">
-            {/* Ambient copper glow behind the hero. A radial-gradient rather
-                than a blurred circle: `blur-3xl` forces a costly re-rasterize on
-                every frame of the page-enter slide (the transform is on an
-                ancestor), which is what made the tab open janky. A gradient
-                composites cheaply. Static (no keyframes), so it's also inert
-                under reduce-motion without extra handling. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute left-1/2 top-[38%] h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.16),hsl(var(--gradient-to)/0.09)_55%,transparent_75%)]"
-            />
 
             {!isConfigured ? (
               <div className="relative flex flex-col items-center gap-4 text-center">
@@ -350,7 +340,7 @@ export default function AgentsPage() {
                   <Bot className="h-7 w-7" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-semibold text-foreground">Configure the agent to get started</h2>
+                  <h2 className="font-display text-xl font-black uppercase tracking-tight text-foreground">Configure the agent to get started</h2>
                   <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
                     It needs its own LLM provider and API key before it can plan and run crawls for you.
                   </p>
@@ -366,7 +356,7 @@ export default function AgentsPage() {
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-copper-soft text-primary ring-1 ring-primary/20">
                     <Bot className="h-7 w-7" />
                   </div>
-                  <h2 className="text-2xl font-semibold tracking-tight">
+                  <h2 className="text-2xl font-display font-black uppercase leading-[0.95] tracking-tightest">
                     What are we <span className="text-gradient">crawling</span> today?
                   </h2>
                   <p className="max-w-md text-sm text-muted-foreground">

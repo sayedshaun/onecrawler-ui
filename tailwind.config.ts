@@ -13,13 +13,16 @@ export default {
     },
     extend: {
       fontFamily: {
+        display: ["Archivo", "ui-sans-serif", "system-ui", "sans-serif"],
         sans: [
+          "Archivo",
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
           "sans-serif",
         ],
         mono: [
+          '"IBM Plex Mono"',
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
@@ -68,6 +71,7 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        ink: "hsl(var(--ink))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -75,11 +79,28 @@ export default {
           accent: "hsl(var(--sidebar-accent))",
         },
       },
+      // Square corners on every rectangular surface. Only `rounded-full` survives,
+      // for status dots, which are indicators rather than corners.
       borderRadius: {
-        xl: "calc(var(--radius) + 4px)",
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        none: "0",
+        sm: "0",
+        DEFAULT: "0",
+        md: "0",
+        lg: "0",
+        xl: "0",
+        "2xl": "0",
+        "3xl": "0",
+        full: "9999px",
+      },
+      boxShadow: {
+        hard: "5px 5px 0 0 hsl(var(--ink)), 0 12px 32px -12px rgb(15 23 42 / 0.25)",
+        "hard-sm": "3px 3px 0 0 hsl(var(--ink)), 0 6px 18px -8px rgb(15 23 42 / 0.22)",
+        "hard-xs": "2px 2px 0 0 hsl(var(--ink))",
+        soft: "0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.18)",
+        lift: "0 2px 4px rgb(15 23 42 / 0.06), 0 16px 36px -12px rgb(15 23 42 / 0.28)",
+      },
+      letterSpacing: {
+        tightest: "-0.025em",
       },
       // Central easing scale. `out` intentionally overrides Tailwind's default
       // `ease-out` (a linear-ish decel) with a richer easeOutQuint curve, so every

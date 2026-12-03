@@ -68,17 +68,14 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-6">
-        {/* Ambient copper glow, cheap radial-gradient (no blur) so it never
-            costs a re-rasterize on the page-enter slide — same treatment as
-            the agent hero. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/0.18),hsl(var(--gradient-to)/0.10)_55%,transparent_75%)]"
-        />
+      <div className="relative overflow-hidden rounded-none border-2 border-foreground bg-card p-6 shadow-hard">
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            <p className="eyebrow flex items-center gap-2">
+              <span aria-hidden className="inline-block h-3.5 w-1 bg-primary" />
+              Dashboard
+            </p>
+            <h1 className="mt-1.5 text-3xl md:text-[2.5rem] font-display font-black uppercase leading-[0.95] tracking-tightest text-foreground">
               {firstName ? (
                 <>
                   Welcome back, <span className="text-gradient">{firstName}</span>
